@@ -1,0 +1,37 @@
+{
+  "name": "Atles dels Jocs del Món",
+  "short_name": "Jocs del Món",
+  "start_url": "./?avvio=ca",
+  "display": "standalone",
+  "background_color": "#1b2227",
+  "theme_color": "#1b2227",
+  "icons": [
+    {
+      "src": "icone/icona-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icone/icona-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icone/icona-piena-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "icone/icona.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ],
+  "lang": "ca",
+  "id": "./",
+  "description": "A què juga el món des de fa cinc mil anys: jocs de taula, de carrer i d'habilitat, amb les regles per jugar-hi"
+}

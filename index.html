@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Atlante dei Giochi del Mondo</title>
+<meta name="description" content="A che cosa gioca il mondo, da cinquemila anni: giochi da tavolo, di strada e di abilità, con le regole per giocarci">
+<meta name="theme-color" content="#1b2227">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Atlante dei Giochi del Mondo">
+<link rel="manifest" href="app.webmanifest">
+<link rel="icon" type="image/svg+xml" href="icone/icona.svg">
+<link rel="icon" type="image/png" sizes="192x192" href="icone/icona-192.png">
+<link rel="apple-touch-icon" href="icone/icona-180.png">
+<link rel="stylesheet" href="lib/maplibre-gl.css">
+<link rel="stylesheet" href="stile.css?v=12">
+<!-- anteprima del link: la scrive strumenti/anteprima_link.py, non a mano -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Atlante dei Giochi del Mondo">
+<meta property="og:title" content="Atlante dei Giochi del Mondo">
+<meta property="og:description" content="A che cosa gioca il mondo, da cinquemila anni: giochi da tavolo, di strada e di abilità, con le regole per giocarci">
+<meta property="og:url" content="https://stefanokohtao.github.io/atlante-giochi-del-mondo/">
+<meta property="og:image" content="https://stefanokohtao.github.io/atlante-giochi-del-mondo/anteprima.jpg?i=c5a179b1">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="La scritta Atlante dei Giochi del Mondo accanto a un globo su cui i punti dell&#x27;atlante brillano come luci">
+<meta property="og:locale" content="it_IT">
+<meta property="og:locale:alternate" content="en_GB">
+<meta property="og:locale:alternate" content="es_ES">
+<meta property="og:locale:alternate" content="fr_FR">
+<meta property="og:locale:alternate" content="ca_ES">
+<meta name="twitter:card" content="summary_large_image">
+<!-- /anteprima del link -->
+</head>
+<body>
+<div id="app">
+  <aside id="pannello">
+    <header>
+      <h1 data-tr="Atlante dei Giochi del Mondo">Atlante dei Giochi del Mondo</h1>
+      <p class="sotto" data-tr="A che cosa gioca il mondo, da cinquemila anni: giochi da tavolo, di strada e di abilità, con le regole per giocarci">A che cosa gioca il mondo, da cinquemila anni: giochi da tavolo, di strada e di abilità, con le regole per giocarci</p>
+      <label class="lingua"><span class="nascosto" data-tr="Lingua">Lingua</span> <select id="lingua"></select></label>
+      <button id="aa" type="button">Aa</button>
+    </header>
+    <div class="gioca-riga">
+      <button id="gioca-subito" type="button" class="gioca-subito" data-tr="Gioca subito">Gioca subito</button>
+      <button id="scegli-gioco" type="button" data-tr="Scegli il gioco">Scegli il gioco</button>
+    </div>
+    <p id="del-giorno" class="nota del-giorno"></p>
+    <label class="cerca"><span class="nascosto" data-tr="Cerca">Cerca</span>
+      <input id="cerca" type="search" autocomplete="off" placeholder="Cerca un gioco o un paese…" data-tr-ph="Cerca un gioco o un paese…"></label>
+    <div class="bottoni">
+      <button id="apri-ho" type="button" data-tr="Con quello che hai">Con quello che hai</button>
+      <button id="apri-stampa" type="button" data-tr="Stampa e gioca">Stampa e gioca</button>
+      <button id="apri-giochi" type="button" class="apri-giochi" data-tr="Sfide">Sfide</button>
+      <button id="apri-rompicapo" type="button" data-tr="Rompicapo della settimana">Rompicapo della settimana</button>
+      <button id="vicino-a-me" type="button" class="vicino-a-me" data-tr="Vicino a me">Vicino a me</button>
+      <button id="apri-adesso" type="button" data-tr="Qui e adesso" hidden>Qui e adesso</button>
+      <button id="apri-percorsi" type="button" data-tr="Percorsi guidati" hidden>Percorsi guidati</button>
+      <button id="apri-novita" type="button" class="apri-novita" data-tr="Novità" hidden>Novità</button>
+    </div>
+    <div id="f-fam" class="famiglie" role="group" aria-label="Famiglia di giochi" data-tr-aria="Famiglia di giochi"></div>
+    <div class="filtri">
+      <label><span class="nascosto" data-tr="Parte del mondo">Parte del mondo</span> <select id="f-parte"></select></label>
+      <label class="spunta"><input type="checkbox" id="f-gioca"> <span data-tr="Si giocano qui">Si giocano qui</span></label>
+      <label class="spunta"><input type="checkbox" id="f-scheda"> <span data-tr="Con la scheda">Con la scheda</span></label>
+    </div>
+    <div class="tempo">
+      <label for="tempo" data-tr="Linea del tempo">Linea del tempo</label>
+      <button id="tempo-via" type="button" aria-pressed="false" aria-label="Fai scorrere il tempo" data-tr-aria="Fai scorrere il tempo">▶</button>
+      <input id="tempo" type="range" min="-3500" max="2000" step="50" value="2000">
+      <output id="tempo-testo" for="tempo"></output>
+    </div>
+    <section id="miei" class="miei" hidden></section>
+    <p id="luogo-stato" class="nota" role="status"></p>
+    <p id="conto" class="conto" aria-live="polite"></p>
+    <ul id="elenco" class="elenco"></ul>
+    <details class="altro"><summary data-tr="Altro">Altro</summary>
+      <p class="senza-rete"><button id="salva-rete" type="button" data-tr="Salva per l'uso senza rete">Salva per l'uso senza rete</button> <span id="salva-stato" class="nota" role="status"></span></p>
+      <section id="ricordi" class="ricordi"></section>
+      <p><button id="spazi" type="button" aria-pressed="false" data-tr="Spaziatura ampia">Spaziatura ampia</button></p>
+    </details>
+    <p class="fonti"><a href="#" id="apri-conti" data-tr="Quanti giochi ci sono, e che cosa manca">Quanti giochi ci sono, e che cosa manca</a> · <a href="#" id="apri-fonti" data-tr="Fonti e licenze">Fonti e licenze</a> · <a href="#famiglie" id="apri-foglio" data-tr="Foglio per la scuola e le famiglie">Foglio per la scuola e le famiglie</a></p>
+  </aside>
+  <main id="mappa" aria-label="Mappa del mondo" data-tr-aria="Mappa del mondo"></main>
+  <div class="sopra-mappa">
+    <div class="sfondi" role="group" aria-label="Sfondo della mappa" data-tr-aria="Sfondo della mappa">
+      <button type="button" data-sfondo="lavagna" class="attivo" data-tr="Lavagna">Lavagna</button>
+      <button type="button" data-sfondo="sat" data-tr="Satellite">Satellite</button>
+      <button type="button" data-sfondo="carta" data-tr="Carta">Carta</button>
+    </div>
+    <button id="sorpresa" type="button" class="sorpresa"><span aria-hidden="true">🎲</span> <span class="parola" data-tr="Sorprendimi">Sorprendimi</span></button>
+  </div>
+  <p id="mappa-errore" class="errore" hidden></p>
+  <section id="scheda" tabindex="-1" hidden>
+    <button id="chiudi-scheda" type="button" aria-label="Chiudi" data-tr-aria="Chiudi">×</button>
+    <div id="scheda-corpo"></div>
+  </section>
+</div>
+<script src="lib/maplibre-gl.js"></script>
+<script src="elisione.js?v=12"></script>
+<script src="nomi_mappa.js?v=12"></script>
+<script src="lingue.js?v=12"></script>
+<script src="logica.js?v=12"></script>
+<script src="ricerca.js?v=12"></script>
+<script src="collegamenti.js?v=12"></script>
+<script src="affidabilita.js?v=12"></script>
+<script src="omonimi.js?v=12"></script>
+<script src="ponte.js?v=12"></script>
+<script src="vicino.js?v=12"></script>
+<script src="suoni.js?v=12"></script>
+<script src="giochi.js?v=12"></script>
+<script src="motore.js?v=12"></script>
+<script src="scacchi.js?v=12"></script>
+<script src="pedine.js?v=12"></script>
+<script src="tavolieri.js?v=12"></script>
+<script src="distanza.js?v=12"></script>
+<script src="lezioni_dati.js?v=12"></script>
+<script src="lezione.js?v=12"></script>
+<script src="insegnante.js?v=12"></script>
+<script src="seconda.js?v=12"></script>
+<script src="partite.js?v=12"></script>
+<script src="novita.js?v=12"></script>
+<script src="salva.js?v=12"></script>
+<script src="ricordi.js?v=12"></script>
+<script src="miei.js?v=12"></script>
+<script src="voce.js?v=12"></script>
+<script src="segnala.js?v=12"></script>
+<script src="testo.js?v=12"></script>
+<script src="per_scuola.js?v=12"></script>
+<script src="globo.js?v=12"></script>
+<script src="mappamondo.js?v=12"></script>
+<script src="versione.js?v=12"></script>
+<script src="adesso.js?v=12"></script>
+<script src="percorsi.js?v=12"></script>
+<script src="regole.js?v=12"></script>
+<script src="app.js?v=12"></script>
+</body>
+</html>
